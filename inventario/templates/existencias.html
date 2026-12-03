@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inventario{% endblock %}
+
+{% block contenido %}
+<h1>Inventario</h1>
+<section class="panel" aria-labelledby="registro">
+    <h2 id="registro">Registrar entrada</h2>
+    {% if error %}<p class="alert aviso" role="alert">{{ error }}</p>{% endif %}
+    {% if registrada %}<p class="alert aviso confirmacion" role="status">Entrada registrada.</p>{% endif %}
+    {% if productos %}
+    <form class="formulario formulario-movimiento" method="post" action="{{ url_for('existencias.listado') }}">
+        <label>
+            <span class="form-label">Producto</span>
+            <select class="form-select" name="producto" required>
+                <option value="">Selecciona un producto</option>
+                {% for producto in productos %}
+                <option value="{{ producto.id }}"{% if formulario.get("producto") == producto.id|string %} selected{% endif %}>
+                    {{ producto.codigo }} · {{ producto.nombre }}
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span class="form-label">Cantidad</span>
+            <input class="form-control" name="cantidad" type="number" min="1" max="999999999" step="1" required value="{{ formulario.get('cantidad', '') }}">
+        </label>
+        <button class="btn btn-accion" type="submit">Guardar entrada</button>
+    </form>
+    {% else %}
+    <p>Registra un producto para poder agregar unidades.</p>
+    {% endif %}
+</section>
+<section class="panel" aria-labelledby="existencias">
+    <h2 id="existencias">Existencias actuales</h2>
+    {% if productos %}
+    <div class="tabla">
+        <table class="table">
+            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th class="numero" scope="col">Unidades</th></tr></thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.codigo }}</td>
+                    <td>{{ producto.nombre }}</td>
+                    <td class="numero">{{ producto.unidades }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>Aún no hay productos registrados.</p>
+    {% endif %}
+</section>
+{% endblock %}

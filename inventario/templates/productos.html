@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block titulo %}Productos{% endblock %}
+
+{% block contenido %}
+<h1>Productos</h1>
+<section class="panel" aria-labelledby="registro">
+    <h2 id="registro">Registrar producto</h2>
+    {% if error %}<p class="alert aviso" role="alert">{{ error }}</p>{% endif %}
+    {% if creado %}<p class="alert aviso confirmacion" role="status">Producto registrado.</p>{% endif %}
+    <form class="formulario formulario-producto" method="post" action="{{ url_for('productos.listado') }}">
+        <label>
+            <span class="form-label">Código</span>
+            <input class="form-control" name="codigo" maxlength="40" required value="{{ formulario.get('codigo', '') }}">
+        </label>
+        <label>
+            <span class="form-label">Nombre</span>
+            <input class="form-control" name="nombre" maxlength="120" required value="{{ formulario.get('nombre', '') }}">
+        </label>
+        <label>
+            <span class="form-label">Precio (COP)</span>
+            <input class="form-control" name="precio" inputmode="decimal" data-precio-cop required value="{{ formulario.get('precio', '') }}">
+        </label>
+        <button class="btn btn-accion" type="submit">Guardar producto</button>
+    </form>
+</section>
+<section class="panel" aria-labelledby="listado">
+    <h2 id="listado">Productos registrados</h2>
+    {% if precio_actualizado %}<p class="alert aviso confirmacion" role="status">Precio actualizado.</p>{% endif %}
+    <form class="formulario buscador" method="get" action="{{ url_for('productos.listado') }}#listado" role="search">
+        <label>
+            <span class="form-label">Buscar por nombre o código</span>
+            <input class="form-control" type="search" name="q" value="{{ busqueda }}">
+        </label>
+        <button class="btn btn-accion" type="submit">Buscar</button>
+        {% if busqueda %}
+        <a href="{{ url_for('productos.listado') }}#listado">Limpiar búsqueda</a>
+        {% endif %}
+    </form>
+    {% if productos %}
+    <div class="tabla">
+        <table class="table">
+            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th class="numero" scope="col">Precio (COP)</th><th scope="col">Acciones</th></tr></thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.codigo }}</td>
+                    <td>{{ producto.nombre }}</td>
+                    <td class="numero">{{ producto.precio_centavos | precio_cop }}</td>
+                    <td><a href="{{ url_for('productos.editar_precio', producto_id=producto.id) }}"
+                           aria-label="Editar precio de {{ producto.nombre }} ({{ producto.codigo }})">Editar precio</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% elif busqueda %}
+    <p role="status">No se encontraron productos que coincidan con «{{ busqueda }}».</p>
+    {% else %}
+    <p>Aún no hay productos registrados.</p>
+    {% endif %}
+</section>
+<script src="{{ url_for('static', filename='precio-cop.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block titulo %}Ventas{% endblock %}
+
+{% block contenido %}
+<h1>Ventas</h1>
+<section class="panel" aria-labelledby="registro">
+    <h2 id="registro">Registrar venta</h2>
+    {% if error %}
+    <div id="error-venta" class="alert aviso aviso-venta" role="alert" tabindex="-1" autofocus>
+        <strong>No se registró la venta.</strong> {{ error }}
+    </div>
+    {% endif %}
+    {% if registrada %}<p class="alert aviso confirmacion" role="status">Venta registrada.</p>{% endif %}
+    {% if productos %}
+    <form class="formulario formulario-movimiento formulario-venta" method="post" action="{{ url_for('ventas.listado') }}"
+          {% if error %}aria-describedby="error-venta"{% endif %}>
+        <div>
+            <label class="form-label" for="producto-venta">Producto</label>
+            <select class="form-select" id="producto-venta" name="producto" required>
+                <option value="">Selecciona un producto</option>
+                {% for producto in productos %}
+                <option value="{{ producto.id }}"{% if formulario.get("producto") == producto.id|string %} selected{% endif %}>
+                    {{ producto.codigo }} · {{ producto.nombre }} ({{ producto.unidades }} disponibles)
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="form-label" for="cantidad-venta">Cantidad</label>
+            <input class="form-control" id="cantidad-venta" name="cantidad" type="number" inputmode="numeric"
+                   min="1" max="999999999" step="1" required value="{{ formulario.get('cantidad', '') }}">
+        </div>
+        <button class="btn btn-accion registrar-venta" type="submit">Registrar venta</button>
+    </form>
+    {% else %}
+    <p>Registra un producto y agrega existencias para poder venderlo.</p>
+    {% endif %}
+</section>
+<section class="panel" aria-labelledby="historial">
+    <h2 id="historial">Historial de ventas</h2>
+    {% if eliminada %}<p class="alert aviso confirmacion" role="status">Venta eliminada. Las unidades volvieron al inventario.</p>{% endif %}
+    {% if ventas %}
+    <div class="tabla">
+        <table class="table tabla-ventas">
+            <thead>
+                <tr>
+                    <th scope="col">Venta</th><th scope="col">Producto</th><th scope="col">Unidades</th>
+                    <th scope="col">Precio unitario (COP)</th><th scope="col">Total (COP)</th><th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for venta in ventas %}
+                <tr>
+                    <td>{{ venta.id }}</td>
+                    <td>{{ venta.codigo }} · {{ venta.nombre }}</td>
+                    <td>{{ venta.cantidad }}</td>
+                    <td>{{ venta.precio_unitario_centavos | precio_cop }}</td>
+                    <td>{{ (venta.cantidad * venta.precio_unitario_centavos) | precio_cop }}</td>
+                    <td><a class="accion-eliminar" aria-label="Eliminar venta {{ venta.id }}"
+                           href="{{ url_for('ventas.eliminar', venta_id=venta.id) }}">Eliminar</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>Aún no hay ventas registradas.</p>
+    {% endif %}
+</section>
+{% endblock %}

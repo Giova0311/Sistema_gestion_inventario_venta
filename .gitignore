@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Configuración local de Flask y Python
+.env
+.env.*
+!.env.example
+.flaskenv
+
+# Bases de datos locales, incluida la demo
+instance/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*

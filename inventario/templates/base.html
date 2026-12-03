@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}{% endblock %} · Inventario y ventas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor cabecera-contenido">
+            <a class="marca" href="{{ url_for('inicio') }}">Inventario <span>y ventas</span></a>
+            <nav class="navegacion" aria-label="Navegación principal">
+                {% for modulo, enlace, texto in [
+                    ('productos', 'productos.listado', 'Productos'),
+                    ('existencias', 'existencias.listado', 'Inventario'),
+                    ('ventas', 'ventas.listado', 'Ventas')
+                ] %}
+                <a href="{{ url_for(enlace) }}"{% if request.endpoint == enlace %} aria-current="page"{% elif request.blueprint == modulo %} aria-current="location"{% endif %}>{{ texto }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+    </header>
+    <main class="contenedor contenido">
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+</html>
