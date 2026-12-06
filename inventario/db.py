@@ -2,7 +2,6 @@ import sqlite3
 
 from flask import current_app, g
 
-
 UMBRAL_STOCK_PREDETERMINADO = 5
 
 

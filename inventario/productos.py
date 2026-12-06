@@ -5,7 +5,6 @@ from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from .db import UMBRAL_STOCK_PREDETERMINADO, get_db
 
-
 bp = Blueprint("productos", __name__, url_prefix="/productos")
 ERROR_PRECIO = "Ingresa un precio válido en pesos, por ejemplo 1.000 o 1.000,50."
 ERROR_UMBRAL = "Ingresa un umbral entero entre 0 y 999 999 999."

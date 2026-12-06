@@ -133,4 +133,28 @@ Desde la raíz del proyecto, con Flask instalado en el entorno virtual, ejecuta:
 
 Las pruebas usan bases SQLite temporales y cubren la edición de productos, los ajustes de existencias, el precio histórico, la anulación, los filtros de Bogotá, la exportación CSV, la carga de la demo y el pronóstico. Para verificar la compilación de React, ejecuta `npm.cmd run build --prefix frontend`.
 
+### Prueba de extremo a extremo
+
+Desde la raíz del proyecto, con las dependencias de Python instaladas en `.venv`, ejecuta en PowerShell:
+
+```powershell
+npm.cmd ci --prefix frontend
+npm.cmd exec --prefix frontend -- playwright install chromium
+$env:INVENTARIO_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+npm.cmd run test:e2e --prefix frontend
+```
+
+La prueba compila React, inicia Flask en un puerto libre con una base SQLite temporal, registra y anula una venta desde el navegador y comprueba los ingresos, el ranking y el stock. Si tienes Chrome instalado, puedes definir `$env:INVENTARIO_NAVEGADOR = 'chrome'` y omitir la descarga de Chromium.
+
+### Verificaciones en GitHub Actions
+
+El [workflow de verificación](.github/workflows/ci.yml) se activa al enviar cambios a `main`, al abrir o actualizar una solicitud de cambios y mediante ejecución manual desde **Actions**. Usa Python 3.11 y Node.js 22 para ejecutar Ruff, las pruebas de Flask, la compilación de React y la prueba de navegador en Chromium.
+
+Para ejecutar Ruff en Windows:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m ruff check inventario tests
+```
+
 El [tablero Kanban](KANBAN.md) contiene los próximos incrementos.

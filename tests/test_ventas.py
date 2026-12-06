@@ -1,10 +1,12 @@
 import csv
 import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Barrier
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -35,6 +37,38 @@ class VentasTest(TestCase):
             "producto": self.producto_id, "cantidad": cantidad,
         })
         self.assertEqual(respuesta.status_code, 303)
+
+    def test_ventas_simultaneas_no_superan_el_stock(self):
+        self.agregar_entrada(5)
+        inicio = Barrier(2, timeout=5)
+
+        def vender():
+            cliente = self.app.test_client()
+            inicio.wait()
+            return cliente.post("/ventas/", data={"producto": self.producto_id, "cantidad": 4}).status_code
+
+        with ThreadPoolExecutor(max_workers=2) as ejecutor:
+            pendientes = [ejecutor.submit(vender) for _ in range(2)]
+            self.assertEqual(sorted(venta.result(timeout=10) for venta in pendientes), [303, 409])
+        self.assertEqual(self.consultar_estado(), (1, [(self.producto_id, 4, 1250)]))
+
+    def test_productos_rechaza_codigos_duplicados_y_busca_por_coincidencia_parcial(self):
+        duplicado = self.cliente.post("/productos/", data={
+            "codigo": " cua-1 ", "nombre": "Duplicado", "precio": "900",
+        })
+        self.assertEqual(duplicado.status_code, 409)
+        self.assertIn("Ya existe un producto con ese código.", duplicado.get_data(as_text=True))
+        self.assertEqual(self.cliente.post("/productos/", data={
+            "codigo": "MAR-9", "nombre": "Marcador", "precio": "500",
+        }).status_code, 303)
+        for termino in ("uader", "ua-"):
+            with self.subTest(termino=termino):
+                listado = self.cliente.get("/productos/", query_string={"q": termino}).get_data(as_text=True)
+                self.assertIn("Cuaderno", listado)
+                self.assertNotIn("Marcador", listado)
+                self.assertNotIn("Duplicado", listado)
+        vacio = self.cliente.get("/productos/?q=inexistente").get_data(as_text=True)
+        self.assertIn("No se encontraron productos", vacio)
 
     def test_editar_producto_valida_codigo_y_conserva_stock_y_precio_historico(self):
         self.agregar_entrada(10)

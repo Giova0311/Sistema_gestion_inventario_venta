@@ -4,7 +4,6 @@ from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from .db import get_db
 
-
 bp = Blueprint("existencias", __name__, url_prefix="/inventario")
 MAX_UNIDADES = 999_999_999
 

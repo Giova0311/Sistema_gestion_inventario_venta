@@ -7,7 +7,6 @@ from flask.cli import with_appcontext
 from .dashboard import ZONA_BOGOTA
 from .db import get_db
 
-
 # Código, nombre, precio en centavos, umbral y existencias al terminar la carga.
 PRODUCTOS_DEMO = (
     ("DEMO-H01", "Cuaderno cuadriculado", 650000, 10, 32),

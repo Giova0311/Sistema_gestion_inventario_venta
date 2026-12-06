@@ -6,7 +6,6 @@ from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from .db import get_db
 
-
 bp = Blueprint("ventas", __name__, url_prefix="/ventas")
 MAX_MOTIVO = 300
 

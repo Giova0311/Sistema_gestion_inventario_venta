@@ -1,0 +1,52 @@
+name: Verificaciones del proyecto
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Flask, Ruff y React
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias de Python
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Revisar código con Ruff
+        run: python -m ruff check inventario tests
+
+      - name: Ejecutar pruebas de Flask
+        run: python -m unittest discover -s tests -v
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias de React
+        working-directory: frontend
+        run: npm ci
+
+      - name: Instalar Chromium para Playwright
+        working-directory: frontend
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Compilar React y probar el flujo de ventas
+        working-directory: frontend
+        run: npm run test:e2e

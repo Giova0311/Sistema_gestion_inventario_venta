@@ -9,7 +9,6 @@ from flask import Blueprint, Response, current_app, jsonify, render_template, re
 
 from .db import get_db
 
-
 bp = Blueprint("dashboard", __name__)
 PERIODOS = {"hoy": 1, "7d": 7, "30d": 30}
 ZONA_BOGOTA = "America/Bogota"
