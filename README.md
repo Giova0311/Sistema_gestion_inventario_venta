@@ -74,6 +74,14 @@ Flask sirve React y la API `/api/dashboard/indicadores?periodo=hoy` desde el mis
 
 ## Usar la aplicación
 
+### Navegación en pantallas pequeñas
+
+Hasta **418 px de ancho**, la cabecera agrupa **Productos**, **Inventario**, **Ventas** y **Dashboard** en un menú hamburguesa. Pulsa el icono para abrirlo o cerrarlo. Con teclado, usa **Enter** o **Espacio** para abrir y **Esc** para cerrar y volver al botón. A partir de **419 px** se muestran los enlaces en la cabecera. Sin JavaScript, los enlaces siguen disponibles.
+
+En el dashboard, **Ver desglose** aparece debajo del total de unidades vendidas. Los filtros **Período** y **Mes** se colocan juntos cuando hay espacio. En móvil puedes deslizar dentro del selector de mes para llegar a **Este mes** y **Aplicar**.
+
+### Productos, inventario y ventas
+
 1. En **Productos**, registra un producto con código, nombre, precio en COP y umbral de stock bajo. En el listado puedes buscarlo por nombre o código. Pulsa **Editar producto** para cambiar su código, nombre o precio, o **Atrás** para volver sin guardar. Los cambios de precio se aplican a las ventas futuras.
 2. En **Inventario**, selecciona el producto y registra una entrada para sumar unidades. Los productos empiezan con cero unidades. Para corregir el saldo, pulsa **Editar unidades** junto al producto e indica el nuevo total disponible.
 3. En **Ventas**, selecciona el producto y registra las unidades vendidas. Si hay existencias suficientes, el sistema descuenta las unidades y guarda el precio aplicado en el historial.

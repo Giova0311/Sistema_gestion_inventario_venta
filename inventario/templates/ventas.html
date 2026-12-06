@@ -31,7 +31,7 @@
             <input class="form-control" id="cantidad-venta" name="cantidad" type="number" inputmode="numeric"
                    min="1" max="999999999" step="1" required value="{{ formulario.get('cantidad', '') }}">
         </div>
-        <button class="btn btn-accion registrar-venta" type="submit">Registrar venta</button>
+        <button class="btn-accion" type="submit">Registrar venta</button>
     </form>
     {% else %}
     <p>Registra un producto y agrega existencias para poder venderlo.</p>
@@ -63,9 +63,11 @@
                         <time datetime="{{ venta.eliminada_en | replace(' ', 'T') }}Z">{{ venta.eliminada_en | fecha_bogota }}</time><br>
                         <span>Motivo: {{ venta.motivo_anulacion or 'Sin motivo registrado' }}</span>
                         {% else %}
-                        <span>Activa</span><br>
-                        <a class="accion-anular" aria-label="Anular venta {{ venta.id }}"
-                           href="{{ url_for('ventas.anular', venta_id=venta.id) }}">Anular</a>
+                        <div class="acciones-tabla">
+                            <span>Activa</span>
+                            <a class="btn-accion btn-peligro" aria-label="Anular venta {{ venta.id }}"
+                               href="{{ url_for('ventas.anular', venta_id=venta.id) }}">Anular</a>
+                        </div>
                         {% endif %}
                     </td>
                 </tr>

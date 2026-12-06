@@ -15,9 +15,9 @@
             <textarea class="form-control" id="motivo" name="motivo" rows="3" maxlength="{{ max_motivo }}"
                       required {% if error %}aria-invalid="true" aria-describedby="error-motivo"{% endif %}>{{ motivo | default('') }}</textarea>
         </label>
-        <div class="d-flex flex-wrap gap-3 align-items-center">
-            <button type="submit" class="btn btn-outline-danger">Anular venta</button>
-            <a href="{{ url_for('ventas.listado', _anchor='historial') }}">Cancelar</a>
+        <div class="acciones-formulario">
+            <button type="submit" class="btn-accion btn-confirmar-peligro">Anular venta</button>
+            <a class="btn-accion btn-secundario" href="{{ url_for('ventas.listado', _anchor='historial') }}">Cancelar</a>
         </div>
     </form>
 </section>

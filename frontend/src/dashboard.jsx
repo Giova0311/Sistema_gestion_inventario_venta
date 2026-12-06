@@ -54,7 +54,7 @@ function VentasDiarias({ dias }) {
             <h2>Ingresos diarios en COP</h2>
             <Barras filas={filas} nombre="Gráfica de ingresos diarios" formato={formatearCentavos} />
             <details className="valores-grafica">
-                <summary>Ver valores diarios</summary>
+                <summary className="btn-accion btn-secundario">Ver valores diarios</summary>
                 <table className="table">
                     <thead><tr><th scope="col">Fecha</th><th scope="col">Ingresos en COP</th></tr></thead>
                     <tbody>
@@ -92,7 +92,7 @@ function RankingProductos({ productos, orden, cambiarOrden }) {
                     <Barras filas={filas} nombre="Gráfica de productos más vendidos"
                         formato={porIngresos ? formatearCentavos : (valor) => enteros.format(valor)} />
                     <details className="valores-grafica">
-                        <summary>Ver valores del top 5</summary>
+                        <summary className="btn-accion btn-secundario">Ver valores del top 5</summary>
                         <table className="table">
                             <thead><tr><th scope="col">Producto</th><th scope="col">Unidades</th><th scope="col">Ingresos en COP</th></tr></thead>
                             <tbody>
@@ -141,7 +141,7 @@ function UnidadesVendidas({ total, productos }) {
                 <span>{enteros.format(BigInt(total))}</span>
                 {productos.length > 0 && (
                     <>
-                        <button type="button" className="boton-desglose"
+                        <button type="button" className="btn-accion btn-secundario boton-desglose"
                             aria-controls={id} aria-expanded={abierto}
                             onClick={() => {
                                 setFijado(!fijado);
@@ -358,11 +358,11 @@ function SelectorMes({ mes, mesActual, setMes }) {
                         <input className="form-control" type="number" name="ano" min="1" max="9999"
                             step="1" defaultValue={Number(ano)} required />
                     </label>
-                    <div className="acciones-mes">
-                        <button className="btn btn-outline-secondary" type="button" onClick={() => elegir(mesActual)}>
+                    <div className="acciones-formulario acciones-mes">
+                        <button className="btn-accion btn-secundario" type="button" onClick={() => elegir(mesActual)}>
                             Este mes
                         </button>
-                        <button type="submit" className="btn btn-accion">Aplicar</button>
+                        <button type="submit" className="btn-accion">Aplicar</button>
                     </div>
                 </form>
             </details>
@@ -395,7 +395,7 @@ function Dashboard({ api, exportacion, pronostico, reposicion, mesActual }) {
                         <SelectorMes mes={mes} mesActual={mesActual} setMes={setMes} />
                     )}
                     {(!porMes || mesValido) && (
-                        <a className="btn btn-accion descargar-csv" href={urlDelPeriodo(exportacion, periodo, mes)}>
+                        <a className="btn-accion" href={urlDelPeriodo(exportacion, periodo, mes)}>
                             Descargar CSV
                         </a>
                     )}

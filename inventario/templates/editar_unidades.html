@@ -16,8 +16,10 @@
                    max="{{ max_unidades }}" step="1" required value="{{ cantidad }}"
                    {% if error %}aria-invalid="true" aria-describedby="error-unidades"{% endif %}>
         </label>
-        <button class="btn btn-accion" type="submit">Guardar unidades</button>
-        <a href="{{ url_for('existencias.listado', _anchor='existencias') }}">Cancelar</a>
+        <div class="acciones-formulario">
+            <button class="btn-accion" type="submit">Guardar unidades</button>
+            <a class="btn-accion btn-secundario" href="{{ url_for('existencias.listado', _anchor='existencias') }}">Cancelar</a>
+        </div>
     </form>
 </section>
 {% endblock %}

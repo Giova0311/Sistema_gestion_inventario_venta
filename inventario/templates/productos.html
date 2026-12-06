@@ -26,7 +26,7 @@
             <input class="form-control" type="number" name="umbral_stock" min="0" max="999999999" step="1"
                    required value="{{ formulario.get('umbral_stock', umbral_predeterminado) }}">
         </label>
-        <button class="btn btn-accion" type="submit">Guardar producto</button>
+        <button class="btn-accion" type="submit">Guardar producto</button>
     </form>
 </section>
 <section class="panel" aria-labelledby="listado">
@@ -38,9 +38,9 @@
             <span class="form-label">Buscar por nombre o código</span>
             <input class="form-control" type="search" name="q" value="{{ busqueda }}">
         </label>
-        <button class="btn btn-accion" type="submit">Buscar</button>
+        <button class="btn-accion btn-secundario" type="submit">Buscar</button>
         {% if busqueda %}
-        <a href="{{ url_for('productos.listado') }}#listado">Limpiar búsqueda</a>
+        <a class="btn-accion btn-secundario" href="{{ url_for('productos.listado') }}#listado">Limpiar búsqueda</a>
         {% endif %}
     </form>
     {% if productos %}
@@ -54,10 +54,12 @@
                     <td>{{ producto.nombre }}</td>
                     <td class="numero">{{ producto.precio_centavos | precio_cop }}</td>
                     <td>
-                        <a href="{{ url_for('productos.editar', producto_id=producto.id, q=busqueda or none) }}"
-                           aria-label="Editar producto {{ producto.nombre }} ({{ producto.codigo }})">Editar producto</a><br>
-                        <a href="{{ url_for('productos.editar_umbral', producto_id=producto.id) }}"
-                           aria-label="Editar umbral de {{ producto.nombre }} ({{ producto.codigo }})">Umbral: {{ producto.umbral_stock }}</a>
+                        <div class="acciones-tabla">
+                            <a class="btn-accion btn-secundario" href="{{ url_for('productos.editar', producto_id=producto.id, q=busqueda or none) }}"
+                               aria-label="Editar producto {{ producto.nombre }} ({{ producto.codigo }})">Editar producto</a>
+                            <a class="btn-accion btn-secundario" href="{{ url_for('productos.editar_umbral', producto_id=producto.id) }}"
+                               aria-label="Editar umbral de {{ producto.nombre }} ({{ producto.codigo }})">Umbral: {{ producto.umbral_stock }}</a>
+                        </div>
                     </td>
                 </tr>
                 {% endfor %}

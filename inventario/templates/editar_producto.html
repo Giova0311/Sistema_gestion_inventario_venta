@@ -21,9 +21,9 @@
             <span class="form-label">Precio (COP)</span>
             <input class="form-control" name="precio" inputmode="decimal" data-precio-cop required value="{{ formulario.precio }}">
         </label>
-        <div class="d-flex flex-wrap gap-3 align-items-center">
-            <button class="btn btn-accion" type="submit">Guardar cambios</button>
-            <a class="btn btn-outline-secondary" href="{{ url_for('productos.listado', q=busqueda, _anchor='listado') }}">Atrás</a>
+        <div class="acciones-formulario">
+            <button class="btn-accion" type="submit">Guardar cambios</button>
+            <a class="btn-accion btn-secundario" href="{{ url_for('productos.listado', q=busqueda, _anchor='listado') }}">Atrás</a>
         </div>
     </form>
 </section>

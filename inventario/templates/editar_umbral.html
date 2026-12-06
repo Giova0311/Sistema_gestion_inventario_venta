@@ -13,7 +13,10 @@
             <input class="form-control" name="umbral_stock" type="number" min="0" max="999999999" step="1"
                    required value="{{ umbral }}" {% if error %}aria-invalid="true" aria-describedby="error-umbral"{% endif %}>
         </label>
-        <button class="btn btn-accion" type="submit">Guardar umbral</button>
+        <div class="acciones-formulario">
+            <button class="btn-accion" type="submit">Guardar umbral</button>
+            <a class="btn-accion btn-secundario" href="{{ url_for('productos.listado', _anchor='listado') }}">Atrás</a>
+        </div>
     </form>
 </section>
 {% endblock %}
