@@ -2,6 +2,8 @@
 
 Sistema de inventarios y ventas con Flask, SQLite y un dashboard en React. Permite gestionar productos y existencias, registrar y anular ventas, consultar indicadores en COP y descargar reportes CSV.
 
+[Abrir la demo web con datos ficticios](https://inventario-ventas-demo.onrender.com/dashboard/)
+
 ![Dashboard con indicadores, ingresos diarios y ranking de productos de la demo](docs/capturas/dashboard-demo.png)
 
 ## Requisitos en Windows
@@ -147,7 +149,7 @@ docker run --rm -p 127.0.0.1:8080:8080 inventario-demo
 
 El [Blueprint de Render](render.yaml) configura un servicio Docker en el plan gratuito y usa `/dashboard/` para el chequeo de salud. El contenedor escucha en `0.0.0.0` y respeta la variable `PORT`. El servicio genera su SQLite temporal al arrancar, así que no requiere un disco persistente.
 
-[Desplegar la demo en Render](https://render.com/deploy?repo=https://github.com/Giova0311/Sistema_gestion_inventario_venta) abre la configuración en tu cuenta de Render para que revises y apruebes la creación del servicio. El enlace público del dashboard se obtiene después del despliegue.
+[Desplegar una copia en Render](https://render.com/deploy?repo=https://github.com/Giova0311/Sistema_gestion_inventario_venta) abre la configuración en tu cuenta para revisar y aprobar la creación del servicio.
 
 ## Ejecutar las pruebas
 
