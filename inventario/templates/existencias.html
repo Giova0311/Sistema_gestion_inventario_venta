@@ -4,6 +4,7 @@
 
 {% block contenido %}
 <h1>Inventario</h1>
+{% if not config.DEMO_PUBLICA %}
 <section class="panel" aria-labelledby="registro">
     <h2 id="registro">Registrar entrada</h2>
     {% if error %}<p class="alert aviso" role="alert">{{ error }}</p>{% endif %}
@@ -31,23 +32,26 @@
     <p>Registra un producto para poder agregar unidades.</p>
     {% endif %}
 </section>
+{% endif %}
 <section class="panel" aria-labelledby="existencias">
     <h2 id="existencias">Existencias actuales</h2>
     {% if ajustada %}<p class="alert aviso confirmacion" role="status">Unidades actualizadas.</p>{% endif %}
     {% if productos %}
     <div class="tabla">
         <table class="table">
-            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th class="numero" scope="col">Unidades</th><th scope="col">Acciones</th></tr></thead>
+            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th class="numero" scope="col">Unidades</th>{% if not config.DEMO_PUBLICA %}<th scope="col">Acciones</th>{% endif %}</tr></thead>
             <tbody>
                 {% for producto in productos %}
                 <tr>
                     <td>{{ producto.codigo }}</td>
                     <td>{{ producto.nombre }}</td>
                     <td class="numero">{{ producto.unidades }}</td>
+                    {% if not config.DEMO_PUBLICA %}
                     <td><div class="acciones-tabla">
                         <a class="btn-accion btn-secundario" href="{{ url_for('existencias.editar_unidades', producto_id=producto.id) }}"
                            aria-label="Editar unidades de {{ producto.nombre }} ({{ producto.codigo }})">Editar unidades</a>
                     </div></td>
+                    {% endif %}
                 </tr>
                 {% endfor %}
             </tbody>

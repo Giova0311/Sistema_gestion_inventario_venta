@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!requirements.txt
+!requirements-demo.txt
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/src/
+!frontend/src/**
+!inventario/
+!inventario/**
+inventario/**/__pycache__/
+inventario/static/dashboard/

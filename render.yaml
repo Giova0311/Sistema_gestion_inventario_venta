@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: inventario-ventas-demo
+    runtime: docker
+    plan: free
+    autoDeployTrigger: off
+    healthCheckPath: /dashboard/

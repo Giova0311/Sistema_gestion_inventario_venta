@@ -123,6 +123,32 @@ Abre [la aplicación de demostración](http://127.0.0.1:5001/). La demo usa `ins
 
 </details>
 
+### Demo web de solo consulta
+
+La demo web inicia con una base SQLite temporal y datos ficticios. Permite consultar productos, inventario, ventas e indicadores, y descargar el CSV. Flask bloquea las solicitudes de escritura y SQLite abre las conexiones de la demo en modo de solo consulta.
+
+Para probar esta modalidad en Windows, primero compila React y ejecuta:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+.\.venv\Scripts\python.exe -m inventario.demo_web
+```
+
+Abre el [dashboard de la demo web local](http://127.0.0.1:8080/dashboard/). Esta modalidad usa sus propios datos temporales. La demo editable del puerto 5001 conserva su base por separado.
+
+La imagen Docker incluye la compilación de React y arranca Flask con Waitress. Para probarla con Docker:
+
+```powershell
+docker build -t inventario-demo .
+docker run --rm -p 127.0.0.1:8080:8080 inventario-demo
+```
+
+#### Desplegar en Render
+
+El [Blueprint de Render](render.yaml) configura un servicio Docker en el plan gratuito y usa `/dashboard/` para el chequeo de salud. El contenedor escucha en `0.0.0.0` y respeta la variable `PORT`. El servicio genera su SQLite temporal al arrancar, así que no requiere un disco persistente.
+
+[Desplegar la demo en Render](https://render.com/deploy?repo=https://github.com/Giova0311/Sistema_gestion_inventario_venta) abre la configuración en tu cuenta de Render para que revises y apruebes la creación del servicio. El enlace público del dashboard se obtiene después del despliegue.
+
 ## Ejecutar las pruebas
 
 Desde la raíz del proyecto, con Flask instalado en el entorno virtual, ejecuta:

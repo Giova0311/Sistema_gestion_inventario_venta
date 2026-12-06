@@ -10,6 +10,8 @@ def get_db():
         g.db = sqlite3.connect(current_app.config["DATABASE"])
         g.db.row_factory = sqlite3.Row
         g.db.execute("PRAGMA foreign_keys = ON")
+        if current_app.config.get("DATABASE_SOLO_LECTURA"):
+            g.db.execute("PRAGMA query_only = ON")
     return g.db
 
 

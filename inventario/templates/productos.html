@@ -4,6 +4,7 @@
 
 {% block contenido %}
 <h1>Productos</h1>
+{% if not config.DEMO_PUBLICA %}
 <section class="panel" aria-labelledby="registro">
     <h2 id="registro">Registrar producto</h2>
     {% if error %}<p class="alert aviso" role="alert">{{ error }}</p>{% endif %}
@@ -29,6 +30,7 @@
         <button class="btn-accion" type="submit">Guardar producto</button>
     </form>
 </section>
+{% endif %}
 <section class="panel" aria-labelledby="listado">
     <h2 id="listado">Productos registrados</h2>
     {% if producto_actualizado %}<p class="alert aviso confirmacion" role="status">Producto actualizado.</p>{% endif %}
@@ -46,13 +48,14 @@
     {% if productos %}
     <div class="tabla">
         <table class="table">
-            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th class="numero" scope="col">Precio (COP)</th><th scope="col">Acciones</th></tr></thead>
+            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th class="numero" scope="col">Precio (COP)</th>{% if not config.DEMO_PUBLICA %}<th scope="col">Acciones</th>{% endif %}</tr></thead>
             <tbody>
                 {% for producto in productos %}
                 <tr>
                     <td>{{ producto.codigo }}</td>
                     <td>{{ producto.nombre }}</td>
                     <td class="numero">{{ producto.precio_centavos | precio_cop }}</td>
+                    {% if not config.DEMO_PUBLICA %}
                     <td>
                         <div class="acciones-tabla">
                             <a class="btn-accion btn-secundario" href="{{ url_for('productos.editar', producto_id=producto.id, q=busqueda or none) }}"
@@ -61,6 +64,7 @@
                                aria-label="Editar umbral de {{ producto.nombre }} ({{ producto.codigo }})">Umbral: {{ producto.umbral_stock }}</a>
                         </div>
                     </td>
+                    {% endif %}
                 </tr>
                 {% endfor %}
             </tbody>

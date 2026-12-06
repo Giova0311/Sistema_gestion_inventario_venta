@@ -23,6 +23,13 @@ CARGA_HISTORIAL = "ventas-seis-semanas"
 @with_appcontext
 def cargar_demo():
     """Agrega seis semanas de ventas ficticias a la base de demostración."""
+    if cargar_datos_demo():
+        click.echo("Historial ficticio cargado en la base de demostración.")
+    else:
+        click.echo("El historial ficticio ya fue cargado. Se conservaron sus datos.")
+
+
+def cargar_datos_demo():
     zona = ZoneInfo(ZONA_BOGOTA)
     ahora = datetime.now(zona)
     hoy = ahora.date()
@@ -35,8 +42,7 @@ def cargar_demo():
             (CARGA_HISTORIAL,),
         )
         if marca.rowcount == 0:
-            click.echo("El historial ficticio ya fue cargado. Se conservaron sus datos.")
-            return
+            return False
 
         for indice, (codigo, nombre, precio, umbral, saldo) in enumerate(PRODUCTOS_DEMO):
             resultado = connection.execute("""
@@ -71,4 +77,4 @@ def cargar_demo():
                 for unidades, fecha in movimientos
             ])
 
-    click.echo("Historial ficticio cargado en la base de demostración.")
+    return True

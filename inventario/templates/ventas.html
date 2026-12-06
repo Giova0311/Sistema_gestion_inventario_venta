@@ -4,6 +4,7 @@
 
 {% block contenido %}
 <h1>Ventas</h1>
+{% if not config.DEMO_PUBLICA %}
 <section class="panel" aria-labelledby="registro">
     <h2 id="registro">Registrar venta</h2>
     {% if error %}
@@ -37,6 +38,7 @@
     <p>Registra un producto y agrega existencias para poder venderlo.</p>
     {% endif %}
 </section>
+{% endif %}
 <section class="panel" aria-labelledby="historial">
     <h2 id="historial">Historial de ventas</h2>
     {% if anulada %}<p class="alert aviso confirmacion" role="status">Venta anulada. Las unidades volvieron al inventario.</p>{% endif %}
@@ -46,7 +48,8 @@
             <thead>
                 <tr>
                     <th scope="col">Venta</th><th scope="col">Producto</th><th scope="col">Unidades</th>
-                    <th scope="col">Precio unitario (COP)</th><th scope="col">Total (COP)</th><th scope="col">Estado y acciones</th>
+                    <th scope="col">Precio unitario (COP)</th><th scope="col">Total (COP)</th>
+                    <th scope="col">{{ "Estado" if config.DEMO_PUBLICA else "Estado y acciones" }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -65,8 +68,10 @@
                         {% else %}
                         <div class="acciones-tabla">
                             <span>Activa</span>
+                            {% if not config.DEMO_PUBLICA %}
                             <a class="btn-accion btn-peligro" aria-label="Anular venta {{ venta.id }}"
                                href="{{ url_for('ventas.anular', venta_id=venta.id) }}">Anular</a>
+                            {% endif %}
                         </div>
                         {% endif %}
                     </td>
