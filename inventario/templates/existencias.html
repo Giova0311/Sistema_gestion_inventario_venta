@@ -33,16 +33,19 @@
 </section>
 <section class="panel" aria-labelledby="existencias">
     <h2 id="existencias">Existencias actuales</h2>
+    {% if ajustada %}<p class="alert aviso confirmacion" role="status">Unidades actualizadas.</p>{% endif %}
     {% if productos %}
     <div class="tabla">
         <table class="table">
-            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th class="numero" scope="col">Unidades</th></tr></thead>
+            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th class="numero" scope="col">Unidades</th><th scope="col">Acciones</th></tr></thead>
             <tbody>
                 {% for producto in productos %}
                 <tr>
                     <td>{{ producto.codigo }}</td>
                     <td>{{ producto.nombre }}</td>
                     <td class="numero">{{ producto.unidades }}</td>
+                    <td><a class="btn btn-accion" href="{{ url_for('existencias.editar_unidades', producto_id=producto.id) }}"
+                           aria-label="Editar unidades de {{ producto.nombre }} ({{ producto.codigo }})">Editar unidades</a></td>
                 </tr>
                 {% endfor %}
             </tbody>

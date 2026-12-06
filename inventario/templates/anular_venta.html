@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block titulo %}Anular venta{% endblock %}
+
+{% block contenido %}
+<h1>Anular venta</h1>
+<section class="panel" aria-labelledby="venta">
+    <h2 id="venta">Venta {{ venta.id }} · {{ venta.codigo }} · {{ venta.nombre }}</h2>
+    <p>La venta quedará marcada como anulada y volverán al inventario {{ venta.cantidad }}
+       {{ "unidad" if venta.cantidad == 1 else "unidades" }}.</p>
+    {% if error %}<p id="error-motivo" class="alert aviso" role="alert">{{ error }}</p>{% endif %}
+    <form class="formulario" method="post" action="{{ url_for('ventas.anular', venta_id=venta.id) }}">
+        <label for="motivo">
+            <span class="form-label">Motivo de anulación</span>
+            <textarea class="form-control" id="motivo" name="motivo" rows="3" maxlength="{{ max_motivo }}"
+                      required {% if error %}aria-invalid="true" aria-describedby="error-motivo"{% endif %}>{{ motivo | default('') }}</textarea>
+        </label>
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+            <button type="submit" class="btn btn-outline-danger">Anular venta</button>
+            <a href="{{ url_for('ventas.listado', _anchor='historial') }}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

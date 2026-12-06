@@ -2,13 +2,13 @@ from pathlib import Path
 
 from flask import Flask, redirect, url_for
 
-from . import db, demo, existencias, productos, ventas
+from . import dashboard, db, demo, existencias, productos, ventas
 
 
 def create_app(test_config=None, *, demostracion=False):
     app = Flask(__name__)
     archivo = "demo.sqlite3" if demostracion else "inventario.sqlite3"
-    app.config.from_mapping(DATABASE=str(Path(app.instance_path) / archivo))
+    app.config.from_mapping(DATABASE=str(Path(app.instance_path) / archivo), DEMOSTRACION=demostracion)
     if test_config is not None:
         app.config.update(test_config)
 
@@ -20,6 +20,7 @@ def create_app(test_config=None, *, demostracion=False):
     app.register_blueprint(productos.bp)
     app.register_blueprint(existencias.bp)
     app.register_blueprint(ventas.bp)
+    app.register_blueprint(dashboard.bp)
     app.add_template_filter(productos.formatear_precio, "precio_cop")
     if demostracion:
         app.cli.add_command(demo.cargar_demo)

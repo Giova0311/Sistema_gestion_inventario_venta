@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar unidades{% endblock %}
+
+{% block contenido %}
+<h1>Editar unidades</h1>
+<section class="panel" aria-labelledby="producto">
+    <h2 id="producto">{{ producto.codigo }} · {{ producto.nombre }}</h2>
+    <p>Unidades disponibles: <strong>{{ producto.unidades }}</strong></p>
+    {% if error %}<p id="error-unidades" class="alert aviso" role="alert">{{ error }}</p>{% endif %}
+    <form class="formulario formulario-precio" method="post">
+        <input type="hidden" name="unidades_anteriores" value="{{ producto.unidades }}">
+        <label>
+            <span class="form-label">Nuevo total de unidades</span>
+            <input class="form-control" name="cantidad" type="number" inputmode="numeric" min="0"
+                   max="{{ max_unidades }}" step="1" required value="{{ cantidad }}"
+                   {% if error %}aria-invalid="true" aria-describedby="error-unidades"{% endif %}>
+        </label>
+        <button class="btn btn-accion" type="submit">Guardar unidades</button>
+        <a href="{{ url_for('existencias.listado', _anchor='existencias') }}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}

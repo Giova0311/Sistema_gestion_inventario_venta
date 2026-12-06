@@ -16,7 +16,8 @@
                 {% for modulo, enlace, texto in [
                     ('productos', 'productos.listado', 'Productos'),
                     ('existencias', 'existencias.listado', 'Inventario'),
-                    ('ventas', 'ventas.listado', 'Ventas')
+                    ('ventas', 'ventas.listado', 'Ventas'),
+                    ('dashboard', 'dashboard.pagina', 'Dashboard')
                 ] %}
                 <a href="{{ url_for(enlace) }}"{% if request.endpoint == enlace %} aria-current="page"{% elif request.blueprint == modulo %} aria-current="location"{% endif %}>{{ texto }}</a>
                 {% endfor %}
@@ -24,6 +25,9 @@
         </div>
     </header>
     <main class="contenedor contenido">
+        {% if config.DEMOSTRACION %}
+        <p class="alert aviso confirmacion">Modo demostración · Datos ficticios</p>
+        {% endif %}
         {% block contenido %}{% endblock %}
     </main>
 </body>

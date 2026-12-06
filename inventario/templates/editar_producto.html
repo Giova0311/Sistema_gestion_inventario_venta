@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar producto{% endblock %}
+
+{% block contenido %}
+<h1>Editar producto</h1>
+<section class="panel" aria-labelledby="producto">
+    <h2 id="producto">{{ producto.codigo }} · {{ producto.nombre }}</h2>
+    {% if error %}<p id="error-producto" class="alert aviso" role="alert">{{ error }}</p>{% endif %}
+    <form class="formulario formulario-editar-producto" method="post" action="{{ url_for('productos.editar', producto_id=producto.id, q=busqueda) }}"
+          {% if error %}aria-describedby="error-producto"{% endif %}>
+        <label>
+            <span class="form-label">Código</span>
+            <input class="form-control" name="codigo" maxlength="40" required value="{{ formulario.codigo }}">
+        </label>
+        <label>
+            <span class="form-label">Nombre</span>
+            <input class="form-control" name="nombre" maxlength="120" required value="{{ formulario.nombre }}">
+        </label>
+        <label>
+            <span class="form-label">Precio (COP)</span>
+            <input class="form-control" name="precio" inputmode="decimal" data-precio-cop required value="{{ formulario.precio }}">
+        </label>
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+            <button class="btn btn-accion" type="submit">Guardar cambios</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('productos.listado', q=busqueda, _anchor='listado') }}">Atrás</a>
+        </div>
+    </form>
+</section>
+<script src="{{ url_for('static', filename='precio-cop.js') }}" defer></script>
+{% endblock %}

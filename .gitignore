@@ -2,6 +2,14 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Dependencias y compilación local de React
+frontend/node_modules/
+inventario/static/dashboard/
+npm-debug.log*
 
 # Configuración local de Flask y Python
 .env

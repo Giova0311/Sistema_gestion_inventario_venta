@@ -39,14 +39,14 @@
 </section>
 <section class="panel" aria-labelledby="historial">
     <h2 id="historial">Historial de ventas</h2>
-    {% if eliminada %}<p class="alert aviso confirmacion" role="status">Venta eliminada. Las unidades volvieron al inventario.</p>{% endif %}
+    {% if anulada %}<p class="alert aviso confirmacion" role="status">Venta anulada. Las unidades volvieron al inventario.</p>{% endif %}
     {% if ventas %}
     <div class="tabla">
         <table class="table tabla-ventas">
             <thead>
                 <tr>
                     <th scope="col">Venta</th><th scope="col">Producto</th><th scope="col">Unidades</th>
-                    <th scope="col">Precio unitario (COP)</th><th scope="col">Total (COP)</th><th scope="col">Acciones</th>
+                    <th scope="col">Precio unitario (COP)</th><th scope="col">Total (COP)</th><th scope="col">Estado y acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -57,8 +57,17 @@
                     <td>{{ venta.cantidad }}</td>
                     <td>{{ venta.precio_unitario_centavos | precio_cop }}</td>
                     <td>{{ (venta.cantidad * venta.precio_unitario_centavos) | precio_cop }}</td>
-                    <td><a class="accion-eliminar" aria-label="Eliminar venta {{ venta.id }}"
-                           href="{{ url_for('ventas.eliminar', venta_id=venta.id) }}">Eliminar</a></td>
+                    <td>
+                        {% if venta.eliminada_en is not none %}
+                        <strong>Anulada</strong><br>
+                        <time datetime="{{ venta.eliminada_en | replace(' ', 'T') }}Z">{{ venta.eliminada_en | fecha_bogota }}</time><br>
+                        <span>Motivo: {{ venta.motivo_anulacion or 'Sin motivo registrado' }}</span>
+                        {% else %}
+                        <span>Activa</span><br>
+                        <a class="accion-anular" aria-label="Anular venta {{ venta.id }}"
+                           href="{{ url_for('ventas.anular', venta_id=venta.id) }}">Anular</a>
+                        {% endif %}
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>

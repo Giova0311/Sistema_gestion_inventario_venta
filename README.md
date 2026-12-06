@@ -1,23 +1,24 @@
 # Sistema de gestión de inventarios y ventas
 
-Aplicación local con Flask y SQLite para registrar productos, agregar entradas, consultar existencias y registrar ventas.
+Sistema de inventarios y ventas con Flask, SQLite y un dashboard en React. Permite gestionar productos y existencias, registrar y anular ventas, consultar indicadores en COP y descargar reportes CSV.
 
-![Pantalla de productos con formulario de registro, búsqueda por nombre o código y precios en COP](docs/capturas/productos-formulario.png)
+![Dashboard con indicadores, ingresos diarios y ranking de productos de la demo](docs/capturas/dashboard-demo.png)
 
 ## Requisitos en Windows
 
 - Python 3.9 o posterior. Comprueba que PowerShell lo encuentre con `python --version`.
+- Node.js con npm para compilar React. Comprueba ambos con `node --version` y `npm.cmd --version`.
 - Git si vas a clonar el repositorio.
-- Conexión a internet para instalar Flask desde PyPI y cargar los estilos compartidos de Bootstrap desde un CDN.
+- Conexión a internet para instalar dependencias desde PyPI y npm y cargar Bootstrap.
 
 SQLite viene incluido con Python. Puedes usar la terminal de PowerShell de VS Code o abrir PowerShell directamente.
 
 ## Obtener el proyecto
 
-Si tienes la URL del repositorio, reemplaza `URL_DEL_REPOSITORIO` por la URL que te compartieron:
+Para clonar el repositorio desde PowerShell:
 
 ```powershell
-git clone URL_DEL_REPOSITORIO inventario-ventas
+git clone https://github.com/Giova0311/Sistema_gestion_inventario_venta.git inventario-ventas
 cd inventario-ventas
 ```
 
@@ -42,6 +43,29 @@ Deja la terminal abierta y entra a [la aplicación](http://127.0.0.1:5000/). Par
 
 La aplicación crea `instance/inventario.sqlite3` en el primer arranque y conserva allí los productos, las entradas y las ventas entre reinicios.
 
+### Compilar y abrir el dashboard
+
+Con Node.js y npm disponibles, ejecuta desde la raíz del proyecto:
+
+```powershell
+npm.cmd ci --prefix frontend
+npm.cmd run build --prefix frontend
+```
+
+Inicia Flask y abre **Dashboard** desde el menú. Elige **Hoy**, **Últimos 7 días** o **Últimos 30 días** para ver los ingresos en COP, la cantidad de ventas, las unidades vendidas y el ticket promedio. Cada período incluye el día actual y se corta a medianoche de Bogotá. El ticket promedio divide los ingresos por la cantidad de ventas y redondea al centavo.
+
+Elige **Por mes** y selecciona un mes calendario para consultar sus indicadores y gráficas. El selector comienza en el mes actual de Bogotá.
+
+Pasa el cursor sobre **Unidades vendidas** o pulsa **Ver desglose** para consultar las cantidades por producto. El **Top 5 de productos** se ordena por unidades o ingresos. Usa las tablas desplegables para consultar los valores exactos del ranking y de la gráfica diaria.
+
+**Reposición de inventario** muestra el saldo actual. Un producto con cero unidades está **Agotado**. Si tiene entre una unidad y su umbral, aparece como **Stock bajo**. El umbral inicial es de cinco unidades y se puede ajustar por producto.
+
+Usa **Descargar CSV** para exportar las ventas activas del período seleccionado. El archivo incluye la fecha y hora de Bogotá, el producto, la cantidad, el precio unitario histórico y el importe en COP. Usa punto y coma para separar columnas y coma decimal.
+
+El **Pronóstico de ventas a 7 días** muestra una estimación desde hoy con el promedio de los siete días cerrados anteriores en Bogotá. Requiere 21 días de historial como mínimo. El error absoluto promedio compara las estimaciones con los ingresos reales en hasta cuatro semanas anteriores. Cada semana se estima con los datos disponibles antes de que empiece.
+
+Flask sirve React y la API `/api/dashboard/indicadores?periodo=hoy` desde el mismo servidor. La API también acepta `7d`, `30d` y `mes`. Para elegir un mes específico usa, por ejemplo, `?periodo=mes&mes=2026-12`. Los importes se entregan en centavos.
+
 ### Si hay un problema al arrancar
 
 - Si PowerShell no reconoce `python`, instala Python con la opción de agregarlo al PATH y abre una terminal nueva.
@@ -50,10 +74,10 @@ La aplicación crea `instance/inventario.sqlite3` en el primer arranque y conser
 
 ## Usar la aplicación
 
-1. En **Productos**, registra un producto con código, nombre y precio en pesos colombianos. En el listado puedes buscarlo por nombre o código y editar su precio.
-2. En **Consultar inventario**, selecciona el producto y registra una entrada. Los productos empiezan con cero unidades.
+1. En **Productos**, registra un producto con código, nombre, precio en COP y umbral de stock bajo. En el listado puedes buscarlo por nombre o código. Pulsa **Editar producto** para cambiar su código, nombre o precio, o **Atrás** para volver sin guardar. Los cambios de precio se aplican a las ventas futuras.
+2. En **Inventario**, selecciona el producto y registra una entrada para sumar unidades. Los productos empiezan con cero unidades. Para corregir el saldo, pulsa **Editar unidades** junto al producto e indica el nuevo total disponible.
 3. En **Ventas**, selecciona el producto y registra las unidades vendidas. Si hay existencias suficientes, el sistema descuenta las unidades y guarda el precio aplicado en el historial.
-4. Para corregir una venta registrada por error, pulsa **Eliminar** en la fila del historial y confirma. La venta se retira del historial y sus unidades vuelven al inventario.
+4. Para corregir una venta registrada por error, pulsa **Anular** en su fila, escribe el motivo y confirma. La venta queda en el historial con su fecha y motivo de anulación, las unidades vuelven al inventario y el importe deja de sumar en el dashboard.
 
 ## Cargar datos de demostración
 
@@ -64,15 +88,17 @@ Con el entorno virtual preparado, ejecuta estos dos comandos en PowerShell:
 .\.venv\Scripts\python.exe -m flask --app 'inventario:create_app(demostracion=True)' run --port 5001
 ```
 
-Abre [la aplicación de demostración](http://127.0.0.1:5001/). La demo usa `instance/demo.sqlite3` y puede ejecutarse en paralelo con la aplicación habitual. La carga agrega tres productos, sus entradas y dos ventas a una base demo vacía. Si vuelves a ejecutar el comando, conserva los datos existentes.
+Abre [la aplicación de demostración](http://127.0.0.1:5001/). La demo usa `instance/demo.sqlite3` y muestra el aviso **Modo demostración · Datos ficticios**. La carga agrega cinco productos con códigos `DEMO-H`, seis semanas de ventas anteriores al día de la carga y algunas ventas del día. Hay días sin ventas, productos agotados y productos con distintos niveles de stock. Puedes ejecutar la carga sobre una demo anterior. Se conservan sus datos y repetir el comando no duplica el historial.
 
 ### Recorrido de la demo
 
 1. En **Productos**, registra **Lapicero negro** con el código `DEMO-004` y el precio `2500`. El formulario lo muestra como **2.500 COP**. Si ya usaste ese código, elige uno libre para empezar con un producto nuevo.
-2. En el listado, pulsa **Editar precio** y guarda **1.500 COP**.
+2. En el listado, pulsa **Editar producto** y guarda **1.500 COP**.
 3. En **Inventario**, selecciona el lapicero y registra una entrada de **20 unidades**. Comprueba el saldo en **Existencias actuales**.
 4. **Venta exitosa.** En **Ventas**, registra **5 unidades** del lapicero. Aparece «Venta registrada», el historial muestra un total de **7.500 COP** y quedan **15 unidades**.
 5. **Venta rechazada.** Intenta vender **16 unidades** del mismo lapicero. Aparece «No hay existencias suficientes para esta venta». El historial conserva la venta anterior y el saldo sigue en **15 unidades**.
+6. En **Dashboard**, selecciona **Hoy** y abre **Ver desglose**. Comprueba que el lapicero aporta **5 unidades** y **7.500 COP** a los indicadores. Cambia a **Últimos 7 días** y alterna el top 5 entre unidades e ingresos.
+7. En **Productos**, cambia el umbral del lapicero a **15**. En **Dashboard → Reposición de inventario** debe aparecer como **Stock bajo**, con **15 unidades**. Al anular la venta desde **Ventas**, el saldo vuelve a **20**, sale del panel de reposición y su importe deja de sumar en los indicadores.
 
 ![Confirmación de una venta de 5 lapiceros y su total de 7.500 COP en el historial](docs/capturas/venta-registrada.png)
 
@@ -82,8 +108,7 @@ Abre [la aplicación de demostración](http://127.0.0.1:5001/). La demo usa `ins
 | Paso                                  | Captura                                                                                                 |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Confirmación del registro de producto | ![Producto registrado y visible en el listado](docs/capturas/producto-registrado.png)                   |
-| Edición del precio                    | ![Formulario para editar el precio del lapicero](docs/capturas/editar-precio.png)                       |
-| Confirmación del nuevo precio         | ![Precio actualizado a 1.500 COP en el listado](docs/capturas/precio-actualizado.png)                   |
+| Edición de producto                   | ![Editor de código, nombre y precio en la demo](docs/capturas/editar-producto.png)                       |
 | Registro de existencias               | ![Formulario de entrada con 20 unidades del lapicero](docs/capturas/inventario-formulario.png)          |
 | Confirmación de la entrada            | ![Mensaje de entrada registrada](docs/capturas/entrada-registrada.png)                                  |
 | Registro de una venta                 | ![Formulario de ventas con 20 disponibles y 5 unidades por vender](docs/capturas/ventas-formulario.png) |
@@ -98,6 +123,6 @@ Desde la raíz del proyecto, con Flask instalado en el entorno virtual, ejecuta:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Las pruebas usan bases SQLite temporales y comprueban el descuento de existencias, el rechazo por stock insuficiente y la conservación del precio histórico.
+Las pruebas usan bases SQLite temporales y cubren la edición de productos, los ajustes de existencias, el precio histórico, la anulación, los filtros de Bogotá, la exportación CSV, la carga de la demo y el pronóstico. Para verificar la compilación de React, ejecuta `npm.cmd run build --prefix frontend`.
 
 El [tablero Kanban](KANBAN.md) contiene los próximos incrementos.

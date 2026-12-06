@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block titulo %}Dashboard{% endblock %}
+
+{% block contenido %}
+<h1>Dashboard</h1>
+{% if compilado %}
+<div id="dashboard" data-api="{{ url_for('dashboard.indicadores') }}"
+     data-exportacion="{{ url_for('dashboard.exportar_ventas') }}"
+     data-pronostico="{{ url_for('dashboard.pronostico') }}"
+     data-reposicion="{{ url_for('dashboard.reposicion') }}" data-mes-actual="{{ mes_actual }}">
+    <noscript>Activa JavaScript para consultar el total vendido.</noscript>
+</div>
+<script defer src="{{ url_for('static', filename='dashboard/app.js') }}"></script>
+{% else %}
+<section class="panel">
+    <p>Compila el dashboard con <code>npm run build --prefix frontend</code> después de instalar sus dependencias.</p>
+</section>
+{% endif %}
+{% endblock %}

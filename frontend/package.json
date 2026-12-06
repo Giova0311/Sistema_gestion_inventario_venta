@@ -1,0 +1,14 @@
+{
+  "name": "inventario-dashboard",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/dashboard.jsx --bundle --minify --outfile=../inventario/static/dashboard/app.js"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

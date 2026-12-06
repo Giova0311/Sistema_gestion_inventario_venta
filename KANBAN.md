@@ -1,20 +1,37 @@
 # Tablero Kanban
 
-| Pendiente | En curso | Hecho | Cuándo moverla a **Hecho** |
-| --- | --- | --- | --- |
-| | | Preparar la estructura de Flask y SQLite | |
-| | | Registrar y listar productos | |
-| | | Registrar entradas de inventario y consultar existencias | |
-| | | Registrar ventas y descontar existencias | |
-| | | Permitir editar el precio de un producto desde la interfaz y comprobar que las ventas anteriores conservan su precio | |
-| | | Incorporar pruebas automatizadas para el descuento de stock, el rechazo por stock insuficiente y la conservación del precio histórico | |
-| | | **Validar los formularios de productos e inventario** | Un precio inválido, un nombre vacío o una entrada con cantidad negativa muestran un mensaje claro y no guardan cambios. |
-| | | **Buscar productos por nombre o código** | Puedes encontrar un producto desde el listado por nombre o código, completo o parcial. Si no hay coincidencias, ves un mensaje claro. |
-| | | **Preparar datos de demostración** | Puedes cargar productos, entradas y ventas de ejemplo para mostrar el sistema sin empezar con la base de datos vacía. |
-| | | **Documentar la instalación en el README** | Otra persona puede clonar el repo, instalar las dependencias y ejecutar la aplicación en Windows siguiendo los pasos. |
-| | | Comprobar en el navegador el formulario de ventas, el historial y el mensaje de stock insuficiente | |
-| | | **Revisar la interfaz en celular** | Puedes consultar existencias y registrar una venta sin que los campos o botones queden cortados. |
-| | | **Mostrar precios en formato colombiano (COP)** | Al escribir `1000`, el formulario muestra `1.000`. El listado y el historial usan el mismo formato y muestran los decimales con coma. |
-| | | **Unificar el diseño y aplicar la paleta azul petróleo** | Productos, edición de precios, inventario y ventas comparten navegación y estilos. El foco de teclado y las alertas se distinguen en escritorio y móvil. |
-| | | **Eliminar una venta del historial y devolver sus unidades** | La acción **Eliminar** se distingue en la tabla y pide confirmación. Al confirmar, la venta sale del historial, sus unidades vuelven al inventario y repetir la solicitud no devuelve más unidades. |
-| | | **Preparar la demo para el portafolio** | El README incluye capturas y explica cómo probar una venta exitosa y otra rechazada por stock insuficiente. |
+| Pendiente | En curso | Hecho | Dificultad | Cuándo moverla a **Hecho** |
+| --- | --- | --- | --- | --- |
+| **Definir qué necesita ver la empresa en el dashboard** | | | **Fácil** | Hay un boceto que responde cuatro preguntas. ¿Cuánto vendimos? ¿Cómo van las ventas? ¿Qué productos se venden más? ¿Qué debemos reponer? Cada indicador tiene una fórmula clara. |
+| **Organizar el desarrollo con GitHub Actions** | | | **Fácil** | GitHub ejecuta `unittest` y Ruff para Flask. Cuando se incorpora React, el workflow también comprueba que el frontend se puede compilar. |
+| | | **Actualizar el README y el recorrido de la demo** | **Fácil** | El README incluye comandos para Windows, capturas actuales del dashboard y del editor de productos, y un recorrido que cubre la venta, el ranking, la reposición y la anulación. |
+| | | **Ampliar los datos de demostración** | **Media** | La carga agregó 137 ventas ficticias y cinco productos a la base demo. El historial abarca seis semanas, incluye días sin ventas y muestra productos agotados y con stock bajo. La app identifica el modo demostración. Se comprobó la carga en una base nueva y en una demo anterior, y que repetirla conserva los datos sin duplicar el historial. |
+| | | **★ Implementar en React el dashboard de ventas e inventario** | **Media** | El dashboard tiene una página propia, funciona en escritorio y móvil y muestra estados de carga, error y ausencia de datos. Desde su navegación se puede acceder a productos, inventario y ventas. Primer incremento verificado en Chrome con una base SQLite temporal: total en COP, registro y eliminación de una venta desde los formularios. |
+| | | **Crear la API de indicadores en Flask** | **Media** | La API filtra por hoy, últimos 7 días, últimos 30 días o por mes calendario elegido. Devuelve ingresos en COP, cantidad de ventas, unidades vendidas y ticket promedio. Calcula los montos con el precio histórico y excluye las ventas anuladas. Los cortes de Bogotá se comprobaron con pruebas de Flask y los filtros se verificaron en Chrome. |
+| | | **Ajustar el selector de mes para móvil** | **Fácil** | **Mes** se alinea al lado de **Período** cuando hay espacio. El menú permite elegir mes y año, aplicar la selección o volver con **Este mes**. Al abrirlo en móvil, se desplaza a la vista y admite desplazamiento táctil interno. Se verificó en Chrome a 360 × 300 px. |
+| | | **Construir las gráficas de ventas y productos más vendidos** | **Media** | La evolución diaria en COP incluye los días sin ventas. El top 5 se puede ordenar por unidades o ingresos y ambas gráficas ofrecen tablas con valores exactos. Chrome verificó ambos órdenes, los valores de las tablas y la pantalla a 360 y 1280 px. La tarjeta **Unidades vendidas** conserva su desglose por producto. |
+| | | **Crear el panel de reposición de inventario** | **Media** | La tabla muestra las existencias actuales. Con 0 unidades, el estado es **Agotado**. Desde 1 unidad hasta el umbral inclusive, el estado es **Stock bajo**. Si el stock supera el umbral, el producto sale del panel. Los agotados aparecen primero, seguidos por los de stock bajo en orden de menor a mayor disponibilidad. El umbral es editable por producto y empieza en 5 unidades. La migración y los cambios de stock se verificaron con pruebas de Flask, y el recorrido se comprobó en Chrome a 360 px. |
+| | | **Anular ventas con trazabilidad** | **Media-alta** | El historial conserva la venta con estado **Anulada**, fecha y motivo. Sus unidades vuelven al inventario una sola vez y la venta deja de sumar en los indicadores. Verificado con pruebas de Flask, una base anterior al cambio y un recorrido completo en Chrome. |
+| | | **Exportar un reporte en CSV** | **Media** | La empresa puede descargar las ventas del período seleccionado en el dashboard, incluido un mes calendario. El archivo incluye fechas de Bogotá, productos, cantidades y montos con el precio histórico. Excluye las ventas anuladas. Los importes y las cantidades coincidieron con los indicadores en las pruebas de Flask, y se verificó la descarga en Chrome. |
+| | | **Añadir un pronóstico de ventas a 7 días** | **Alta** | La gráfica distingue ingresos reales y estimados. El promedio móvil usa siete días cerrados en Bogotá. Se muestra el error absoluto promedio en COP, calculado sobre semanas anteriores con los datos disponibles en cada corte, o un aviso si hay menos de 21 días de historial. Verificado con pruebas de Flask y con la demo en Chrome a 360 px. |
+| **Probar el flujo completo entre Flask y React** | | | **Media-alta** | Las pruebas cubren códigos duplicados, búsqueda parcial y ventas simultáneas. Una prueba de extremo a extremo verifica que registrar y anular una venta actualiza el total, el ranking y el stock. |
+| **Publicar una demo web de React y Flask** | | | **Alta** | El enlace del README abre una demo con datos ficticios. Si permite escribir, los formularios están protegidos y las operaciones de un visitante no afectan la demostración del siguiente. |
+| **Registrar ventas con varios productos** | | | **Alta** | Una venta admite varias líneas con su precio histórico. Si falta stock en una línea, se rechaza toda la operación. Los reportes cuentan la compra como una sola venta y suman todas sus unidades. |
+| | | Preparar la estructura de Flask y SQLite | | |
+| | | Registrar y listar productos | | |
+| | | **Editar código, nombre y precio de un producto** | | El editor valida códigos duplicados y permite volver al listado con **Atrás**, conservando la búsqueda. El stock y los precios históricos se conservan. Verificado con Flask y Chrome a 360 px. |
+| | | Registrar entradas de inventario y consultar existencias | | |
+| | | **Editar unidades disponibles desde Inventario** | | El usuario fija un nuevo saldo y el sistema registra la diferencia como ajuste, conservando las entradas y ventas. Se verificaron las correcciones, la migración y la actualización del panel de reposición. |
+| | | Registrar ventas y descontar existencias | | |
+| | | Permitir editar el precio de un producto desde la interfaz y comprobar que las ventas anteriores conservan su precio | | |
+| | | Incorporar pruebas automatizadas para el descuento de stock, el rechazo por stock insuficiente y la conservación del precio histórico | | |
+| | | **Validar los formularios de productos e inventario** | | Un precio inválido, un nombre vacío o una entrada con cantidad negativa muestran un mensaje claro y no guardan cambios. |
+| | | **Buscar productos por nombre o código** | | Puedes encontrar un producto desde el listado por nombre o código, completo o parcial. Si no hay coincidencias, ves un mensaje claro. |
+| | | **Preparar datos de demostración** | | Puedes cargar productos, entradas y ventas de ejemplo para mostrar el sistema sin empezar con la base de datos vacía. |
+| | | **Documentar la instalación en el README** | | Otra persona puede clonar el repo, instalar las dependencias y ejecutar la aplicación en Windows siguiendo los pasos. |
+| | | Comprobar en el navegador el formulario de ventas, el historial y el mensaje de stock insuficiente | | |
+| | | **Revisar la interfaz en celular** | | Puedes consultar existencias y registrar una venta sin que los campos o botones queden cortados. |
+| | | **Mostrar precios en formato colombiano (COP)** | | Al escribir `1000`, el formulario muestra `1.000`. El listado y el historial usan el mismo formato y muestran los decimales con coma. |
+| | | **Unificar el diseño y aplicar la paleta azul petróleo** | | Productos, edición de precios, inventario y ventas comparten navegación y estilos. El foco de teclado y las alertas se distinguen en escritorio y móvil. |
+| | | **Eliminar una venta del historial y devolver sus unidades** | | La acción **Eliminar** se distingue en la tabla y pide confirmación. Al confirmar, la venta sale del historial, sus unidades vuelven al inventario y repetir la solicitud no devuelve más unidades. |
+| | | **Preparar la demo para el portafolio** | | El README incluye capturas y explica cómo probar una venta exitosa y otra rechazada por stock insuficiente. |

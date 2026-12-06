@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar umbral{% endblock %}
+
+{% block contenido %}
+<h1>Editar umbral de stock bajo</h1>
+<section class="panel" aria-labelledby="producto">
+    <h2 id="producto">{{ producto.codigo }} · {{ producto.nombre }}</h2>
+    {% if error %}<p id="error-umbral" class="alert aviso" role="alert">{{ error }}</p>{% endif %}
+    <form class="formulario formulario-precio" method="post">
+        <label>
+            <span class="form-label">Umbral de stock bajo</span>
+            <input class="form-control" name="umbral_stock" type="number" min="0" max="999999999" step="1"
+                   required value="{{ umbral }}" {% if error %}aria-invalid="true" aria-describedby="error-umbral"{% endif %}>
+        </label>
+        <button class="btn btn-accion" type="submit">Guardar umbral</button>
+    </form>
+</section>
+{% endblock %}
